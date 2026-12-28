@@ -249,6 +249,81 @@
   .hero-address{margin-top:26px;font-size:.9rem;color:#E9DCC4;display:flex;align-items:center;gap:8px;flex-wrap:wrap;text-shadow:0 1px 5px rgba(0,0,0,.5);}
   .hero-address a{text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);}
 
+  /* ---------- Hero atmosphere: slow zoom, coal glow, embers ---------- */
+  .hero::before{animation:hero-zoom 26s ease-out both;transform-origin:62% 40%;}
+  @keyframes hero-zoom{from{transform:scale(1);}to{transform:scale(1.1);}}
+  .hero-glow{position:absolute;left:-10%;right:-10%;bottom:-22%;height:55%;z-index:1;pointer-events:none;mix-blend-mode:screen;
+    background:radial-gradient(ellipse at 50% 100%, rgba(255,120,40,.55) 0%, rgba(214,72,20,.25) 38%, rgba(193,80,46,0) 70%);animation:coal-breathe 5.5s ease-in-out infinite alternate;}
+  @keyframes coal-breathe{0%{opacity:.5;}35%{opacity:.85;}60%{opacity:.62;}100%{opacity:1;}}
+  #embers{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;}
+  .hero-content > *{animation:rise-in .9s cubic-bezier(.2,.7,.2,1) both;}
+  .hero-content > *:nth-child(2){animation-delay:.12s;}
+  .hero-content > *:nth-child(3){animation-delay:.26s;}
+  .hero-content > *:nth-child(4){animation-delay:.4s;}
+  .hero-content > *:nth-child(5){animation-delay:.52s;}
+  @keyframes rise-in{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:none;}}
+  .hero-pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;}
+  .hero-pills .rating-pill{margin-bottom:0;text-decoration:none;}
+
+  /* ---------- Skewer: scroll progress threaded under the header ---------- */
+  .skewer{position:relative;height:0;pointer-events:none;}
+  .skewer-rod{position:absolute;left:0;right:14px;bottom:-2px;height:2px;background:linear-gradient(180deg,#D9D4CA,#8F877B);}
+  .skewer-rod::after{content:"";position:absolute;right:-12px;top:-2px;border-left:12px solid #8F877B;border-top:3px solid transparent;border-bottom:3px solid transparent;}
+  .skewer-piece{position:absolute;bottom:-7px;height:12px;width:20px;border-radius:4px;opacity:0;transform:translateX(var(--from,60vw)) rotate(24deg);
+    transition:transform .6s cubic-bezier(.2,.8,.25,1),opacity .2s linear;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18),0 1px 2px rgba(43,33,26,.3);}
+  .skewer-piece.on{opacity:1;transform:none;}
+  .skewer-piece.lamb{background:linear-gradient(100deg,#7A3F24 0 28%,#4E2716 28% 38%,#8C4A2B 38% 64%,#4E2716 64% 74%,#7A3F24 74%);}
+  .skewer-piece.pepper{background:#6B8A34;border-radius:3px 7px 3px 7px;}
+  .skewer-piece.chicken{background:linear-gradient(100deg,#D9933F 0 30%,#9A5A1E 30% 39%,#E0A04C 39% 66%,#9A5A1E 66% 75%,#D9933F 75%);}
+  .skewer-piece.tomato{background:#C23A28;border-radius:7px;}
+  .skewer-piece.onion{background:linear-gradient(90deg,#F3E2DC,#C98BA0 50%,#F3E2DC);border-radius:3px;}
+
+  /* ---------- Quick menu cards ---------- */
+  #quick{padding:44px 0 36px;}
+  .quick-title{text-align:center;font-size:clamp(1.5rem,2.6vw,2rem);margin-bottom:22px;}
+  .quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media(min-width:860px){.quick-grid{grid-template-columns:repeat(4,1fr);gap:20px;}}
+  .quick-card{position:relative;display:block;aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;color:#fff;text-decoration:none;background:#2B211A;box-shadow:var(--shadow);}
+  .quick-img{position:absolute;inset:0;transition:transform 1.4s cubic-bezier(.2,.6,.2,1);}
+  .quick-img img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);transform:scale(var(--z,1));transform-origin:var(--o,50% 50%);}
+  .quick-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,13,8,0) 35%,rgba(20,13,8,.88) 100%);}
+  .quick-text{position:absolute;left:18px;right:18px;bottom:16px;z-index:1;}
+  .quick-text strong{display:block;font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.15rem,2.2vw,1.45rem);line-height:1.15;}
+  .quick-text span{display:block;font-size:.86rem;line-height:1.35;color:#F1E3CC;margin-top:4px;}
+  @media(hover:hover){.quick-card:hover .quick-img{transform:scale(1.08);}}
+
+  /* ---------- Dish finder ---------- */
+  .finder{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:0 auto 10px;max-width:760px;}
+  .finder-box{position:relative;flex:1 1 280px;}
+  .finder-box svg{position:absolute;left:17px;top:50%;width:18px;height:18px;margin-top:-9px;color:var(--ink-soft);pointer-events:none;}
+  .finder-box input{width:100%;height:48px;padding:0 18px 0 46px;border-radius:100px;border:1px solid #CDBB9C;background:var(--paper);font:400 1rem 'Public Sans',system-ui,sans-serif;color:var(--ink);}
+  .finder-box input::placeholder{color:#75685B;}
+  .finder-box input:focus{outline:none;border-color:var(--terracotta);box-shadow:0 0 0 3px rgba(193,80,46,.22);}
+  .diet{height:48px;padding:0 20px;border-radius:100px;border:1px solid #CDBB9C;background:var(--paper);font:600 .92rem 'Public Sans',system-ui,sans-serif;color:var(--ink);cursor:pointer;}
+  .diet[aria-pressed="true"]{background:#3F6B2C;border-color:#3F6B2C;color:#fff;}
+  .finder-status{min-height:1.5em;margin:0 0 18px;text-align:center;font-size:.9rem;color:var(--ink-soft);}
+  .finder-status button{background:none;border:0;padding:4px 2px;margin-left:8px;font:inherit;font-weight:600;color:var(--terracotta-dark);text-decoration:underline;cursor:pointer;}
+  .menu-tab .n{font-family:'IBM Plex Mono',monospace;font-size:.85rem;white-space:pre;}
+  .menu-hide{display:none !important;}
+  .is-filtering .menu-list{display:block;}
+  .is-filtering .menu-item{border-right:none !important;border-bottom:1px solid var(--cream-2) !important;}
+  .is-filtering .menu-group-label{display:none;}
+  .menu-panel.active{animation:panel-in .35s ease-out;}
+  @keyframes panel-in{from{opacity:0;}to{opacity:1;}}
+
+  /* ---------- Scroll reveals (classes are only added by script) ---------- */
+  .rv{opacity:0;translate:0 30px;}
+  .rv.photo{translate:0 -26px;rotate:5deg;}
+  .rv.photo:nth-child(even){rotate:-5deg;}
+  .gallery-grid > .arch-frame.rv-t,.rv-t{transition:opacity .7s ease,translate .8s cubic-bezier(.2,.8,.2,1),rotate .8s cubic-bezier(.2,.8,.2,1),transform .2s ease;transition-delay:var(--d,0s);}
+
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .hero::before,.hero-glow,.hero-content > *,.menu-panel.active{animation:none;}
+    #embers{display:none;}
+    .skewer-piece,.quick-img{transition:none;}
+  }
+
   /* ---------- About ---------- */
   .about-grid{display:grid;grid-template-columns:1fr;gap:40px;align-items:center;}
   .about-photo{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:6px solid var(--paper);outline:1px solid rgba(199,154,61,.5);}
@@ -285,7 +360,7 @@
   .menu-panel{display:none;}
   .menu-panel.active{display:block;}
   .menu-nav{
-    display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px;margin-bottom:8px;
+    display:flex;gap:8px;overflow-x:auto;padding:12px 2px 14px;margin-bottom:8px;
     scrollbar-width:none;position:sticky;top:70px;background:var(--cream-2);z-index:5;
   }
   .menu-nav::-webkit-scrollbar{display:none;}
@@ -455,6 +530,7 @@
       <svg class="icon-close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
+  <div class="skewer" id="skewer" aria-hidden="true"><div class="skewer-rod"></div></div>
   <nav class="mobile-nav" id="mobileNav" aria-label="Section navigation">
     <a href="#menu">Menu</a>
     <a href="#about">About</a>
@@ -466,9 +542,14 @@
 
 <!-- ================= HERO ================= -->
 <section class="hero" id="top">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <canvas id="embers" aria-hidden="true"></canvas>
   <div class="container hero-content">
-    <div class="rating-pill">
-      <span class="stars">★★★★★</span> 4.9 · 132 Google reviews
+    <div class="hero-pills">
+      <div class="rating-pill">
+        <span class="stars">★★★★★</span> 4.9 · 132 Google reviews
+      </div>
+      <a class="rating-pill" id="heroStatus" href="#hours" hidden><span class="status-dot"></span><span class="t"></span></a>
     </div>
     <h1>Authentic Turkish Grill, Right on Horley High Street</h1>
     <p class="tagline">Family-run kebabs, wraps, burgers, breakfast and mezze, flame-grilled fresh and served with warmth. 5&#9733; Food Hygiene Rating.</p>
@@ -485,6 +566,33 @@
 </section>
 
 <div class="tile-divider" aria-hidden="true"></div>
+
+<!-- ================= QUICK MENU ================= -->
+<section id="quick" aria-labelledby="quickTitle">
+  <div class="container">
+    <h2 class="quick-title" id="quickTitle">What are you hungry for?</h2>
+    <div class="quick-grid">
+      <a class="quick-card" href="#menu" data-open-tab="takeaway">
+        <span class="quick-img"><picture><source srcset="images/wrap-selection.webp" type="image/webp"><img src="images/wrap-selection.jpg" alt="" loading="lazy" style="--z:1.75;--o:47% 50%;"></picture></span>
+        <span class="quick-text"><strong>Takeaway</strong><span>Kebabs, wraps and burgers to collect</span></span>
+      </a>
+      <a class="quick-card" href="#menu" data-open-tab="bistro">
+        <span class="quick-img"><picture><source srcset="images/grilled-chicken-burger-chips.webp" type="image/webp"><img src="images/grilled-chicken-burger-chips.jpg" alt="" loading="lazy" style="--z:1.6;--pos:100% 50%;--o:77% 50%;"></picture></span>
+        <span class="quick-text"><strong>Daytime</strong><span>Breakfast, sandwiches and burgers</span></span>
+      </a>
+      <a class="quick-card" href="#menu" data-open-tab="restaurant">
+        <span class="quick-img"><picture><source srcset="images/lamb-chops.webp" type="image/webp"><img src="images/lamb-chops.jpg" alt="" loading="lazy" style=""></picture></span>
+        <span class="quick-text"><strong>Evening</strong><span>Starters and mains from the grill</span></span>
+      </a>
+      <a class="quick-card" href="#menu" data-open-tab="drinks">
+        <span class="quick-img"><picture><source srcset="images/drink-orange-spritz.webp" type="image/webp"><img src="images/drink-orange-spritz.jpg" alt="" loading="lazy" style="--pos:52% 50%;"></picture></span>
+        <span class="quick-text"><strong>Drinks</strong><span>Coffee, soft drinks and cocktails</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="tile-divider flip" aria-hidden="true"></div>
 
 <!-- ================= ABOUT ================= -->
 <section id="about">
@@ -560,6 +668,16 @@
       <button class="menu-tab" type="button" data-tab="restaurant" role="tab" aria-selected="false">Restaurant (Evening)</button>
       <button class="menu-tab" type="button" data-tab="drinks" role="tab" aria-selected="false">Drinks</button>
     </div>
+
+    <div class="finder" role="search" aria-label="Find a dish">
+      <div class="finder-box">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input type="search" id="dishSearch" placeholder="Find a dish, e.g. halloumi" aria-label="Find a dish" autocomplete="off" enterkeyhint="search">
+      </div>
+      <button class="diet" type="button" data-diet="veg" aria-pressed="false">Vegetarian</button>
+      <button class="diet" type="button" data-diet="vegan" aria-pressed="false">Vegan</button>
+    </div>
+    <p class="finder-status" id="finderStatus" aria-live="polite"></p>
 
     <!-- ============ TAKEAWAY ============ -->
     <div class="menu-panel active" data-panel="takeaway">
@@ -1471,23 +1589,35 @@
       5:{open:8,close:22},
       6:{open:8,close:22}
     };
-    var now = new Date();
-    var day = now.getDay();
-    var h = now.getHours() + now.getMinutes()/60;
+    // Opening hours are UK time, whatever timezone the visitor's device is set to.
+    var parts = {};
+    new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/London', weekday:'short', hour:'2-digit', minute:'2-digit', hourCycle:'h23'})
+      .formatToParts(new Date()).forEach(function(p){ parts[p.type] = p.value; });
+    var day = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(parts.weekday);
+    var h = Number(parts.hour) + Number(parts.minute)/60;
     var today = hours[day];
     var isOpen = h >= today.open && h < today.close;
 
-    var dot = document.getElementById('statusDot');
-    var text = document.getElementById('statusText');
+    function clock(n){ return (n % 12 === 0 ? 12 : n % 12) + ':00 ' + (n >= 12 ? 'PM' : 'AM'); }
+    var label;
     if(isOpen){
-      dot.classList.remove('closed');
-      var closeH = today.close % 12 === 0 ? 12 : today.close % 12;
-      var closeSuffix = today.close >= 12 ? 'PM' : 'AM';
-      text.textContent = 'Open now · closes ' + closeH + ':00 ' + closeSuffix;
+      label = 'Open now · closes ' + clock(today.close);
     } else {
-      dot.classList.add('closed');
-      text.textContent = 'Closed now';
+      var names = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+      for(var i = 0; i < 8; i++){
+        var d = (day + i) % 7;
+        if(hours[d].close > hours[d].open && (i > 0 || h < hours[d].open)){
+          label = 'Closed now · opens ' + (i === 0 ? '' : i === 1 ? 'tomorrow ' : names[d] + ' ') + clock(hours[d].open);
+          break;
+        }
+      }
     }
+    var heroStatus = document.getElementById('heroStatus');
+    document.getElementById('statusText').textContent = label;
+    heroStatus.querySelector('.t').textContent = label;
+    document.getElementById('statusDot').classList.toggle('closed', !isOpen);
+    heroStatus.querySelector('.status-dot').classList.toggle('closed', !isOpen);
+    heroStatus.hidden = false;
 
     var row = document.querySelector('#hoursTable tr[data-day="' + day + '"]');
     if(row) row.classList.add('today');
@@ -1525,7 +1655,7 @@
       if(!navLinks.length) return;
       var sections = navLinks
         .map(function(a){ return activePanel.querySelector(a.getAttribute('href')); })
-        .filter(Boolean);
+        .filter(function(el){ return el && el.offsetParent; });
       if(!sections.length) return;
 
       var mRect = menuSection.getBoundingClientRect();
@@ -1650,6 +1780,209 @@
       var isActive = card.getAttribute('data-set') === String(activeSet);
       card.style.display = isActive ? '' : 'none';
     });
+  })();
+
+  // Quick cards open their own menu tab; the href still scrolls to the menu.
+  document.querySelectorAll('[data-open-tab]').forEach(function(a){
+    a.addEventListener('click', function(){
+      document.querySelector('.menu-tab[data-tab="' + a.getAttribute('data-open-tab') + '"]').click();
+    });
+  });
+
+  // Dish finder: filters every menu at once and shows how many matches each tab has.
+  (function(){
+    var menu = document.getElementById('menu');
+    var input = document.getElementById('dishSearch');
+    var status = document.getElementById('finderStatus');
+    var chips = Array.from(menu.querySelectorAll('.diet'));
+    var tabs = Array.from(menu.querySelectorAll('.menu-tab'));
+    var diet = '';
+
+    // "sis", "shish" and "şiş" should all find Şiş.
+    function norm(t){
+      return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').replace(/shish/g, 'sis').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+    }
+    tabs.forEach(function(t){ t.insertAdjacentHTML('beforeend', '<span class="n"></span>'); });
+    var panels = tabs.map(function(tab){
+      var panel = menu.querySelector('.menu-panel[data-panel="' + tab.getAttribute('data-tab') + '"]');
+      return {
+        tab: tab, name: tab.firstChild.textContent, count: tab.querySelector('.n'),
+        cats: Array.from(panel.querySelectorAll('.menu-category')).map(function(c){
+          var title = c.querySelector('h3').textContent;
+          return {
+            el: c, pill: panel.querySelector('.menu-nav a[href="#' + c.id + '"]'),
+            items: Array.from(c.querySelectorAll('.menu-item')).map(function(i){
+              return {el: i, text: ' ' + norm(title + ' ' + Array.from(i.querySelectorAll('.menu-item-name, .menu-item-desc')).map(function(n){ return n.textContent; }).join(' ')),
+                vegan: !!i.querySelector('.tag.vegan'), veg: !!i.querySelector('.tag.veg, .tag.vegan')};
+            })
+          };
+        })
+      };
+    });
+
+    function apply(){
+      var words = norm(input.value).split(' ').filter(Boolean);
+      var on = words.length > 0 || diet !== '';
+      menu.classList.toggle('is-filtering', on);
+      panels.forEach(function(p){
+        p.total = 0;
+        p.cats.forEach(function(c){
+          var shown = 0;
+          c.items.forEach(function(i){
+            var ok = (!diet || i[diet]) && words.every(function(w){ return i.text.indexOf(' ' + w) > -1; });
+            i.el.classList.toggle('menu-hide', !ok);
+            if(ok) shown++;
+          });
+          c.el.classList.toggle('menu-hide', !shown);
+          if(c.pill) c.pill.classList.toggle('menu-hide', !shown);
+          p.total += shown;
+        });
+        p.count.textContent = on ? ' (' + p.total + ')' : '';
+      });
+      describe(on);
+      window.dispatchEvent(new Event('scroll'));
+    }
+
+    function describe(on){
+      status.textContent = '';
+      if(!on) return;
+      var cur = panels.filter(function(p){ return p.tab.classList.contains('active'); })[0];
+      var others = panels.filter(function(p){ return p !== cur && p.total; });
+      var msg = cur.total ? cur.total + (cur.total === 1 ? ' match' : ' matches') + ' in ' + cur.name + '.'
+        : others.length ? 'Nothing in ' + cur.name + '. Found in:' : 'No matches. Try another word, or call us and ask.';
+      if(diet && cur.total) msg += ' Showing dishes marked ' + (diet === 'vegan' ? 'VE' : 'V or VE') + ' only.';
+      status.appendChild(document.createTextNode(msg));
+      function button(text, fn){
+        var b = document.createElement('button');
+        b.type = 'button'; b.textContent = text; b.addEventListener('click', fn); status.appendChild(b);
+      }
+      if(!cur.total) others.forEach(function(p){ button(p.name + ' (' + p.total + ')', function(){ p.tab.click(); }); });
+      button('Clear', function(){ input.value = ''; setDiet(''); input.focus(); });
+    }
+
+    function setDiet(d){
+      diet = d;
+      chips.forEach(function(c){ c.setAttribute('aria-pressed', String(c.getAttribute('data-diet') === d)); });
+      apply();
+    }
+    input.addEventListener('input', apply);
+    chips.forEach(function(c){
+      c.addEventListener('click', function(){ var d = c.getAttribute('data-diet'); setDiet(diet === d ? '' : d); });
+    });
+    tabs.forEach(function(t){ t.addEventListener('click', function(){ describe(menu.classList.contains('is-filtering')); }); });
+  })();
+
+  // Skewer: pieces thread onto the rod as the visitor scrolls.
+  (function(){
+    var box = document.getElementById('skewer');
+    var kinds = ['lamb','pepper','lamb','onion','chicken','tomato','chicken','pepper'];
+    var STEP = 23, pieces = [], width = 0, ticking = false;
+    function build(){
+      if(box.clientWidth === width) return;
+      width = box.clientWidth;
+      pieces.forEach(function(p){ p.remove(); });
+      pieces = [];
+      for(var i = 0, x = 12; x + 20 < width - 34; i++, x += STEP){
+        var p = document.createElement('div');
+        p.className = 'skewer-piece ' + kinds[i % kinds.length];
+        p.style.left = x + 'px';
+        p.style.setProperty('--from', Math.min(width - x, 420) + 'px');
+        box.appendChild(p); pieces.push(p);
+      }
+    }
+    function update(){
+      ticking = false;
+      var max = document.documentElement.scrollHeight - innerHeight;
+      var n = max > 0 ? Math.round(Math.min(1, Math.max(0, scrollY / max)) * pieces.length) : 0;
+      pieces.forEach(function(p, i){ p.classList.toggle('on', i < n); });
+    }
+    function queue(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }
+    build(); update();
+    addEventListener('scroll', queue, {passive:true});
+    addEventListener('resize', function(){ build(); queue(); });
+  })();
+
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Reveal photos and headings as they come into view. The menu itself is never delayed.
+  (function(){
+    if(calm || !('IntersectionObserver' in window)) return;
+    var els = Array.from(document.querySelectorAll('.section-head, .about-photo, .about-copy, .quick-card, .gallery-grid > .arch-frame, .testi-card, .rating-summary, .hours-card, .map-card'))
+      .filter(function(el){ return el.getBoundingClientRect().top > innerHeight; });
+    var io = new IntersectionObserver(function(entries){
+      entries.filter(function(e){ return e.isIntersecting; }).forEach(function(e, i){
+        var el = e.target;
+        io.unobserve(el);
+        el.style.setProperty('--d', Math.min(i * .09, .36) + 's');
+        el.classList.add('rv-t');
+        requestAnimationFrame(function(){ el.classList.remove('rv', 'photo'); });
+        setTimeout(function(){ el.classList.remove('rv-t'); el.style.removeProperty('--d'); }, 1300);
+      });
+    }, {rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el){
+      el.classList.add('rv');
+      if(el.classList.contains('arch-frame')) el.classList.add('photo');
+      io.observe(el);
+    });
+  })();
+
+  // Embers drifting off the grill in the hero. Paused whenever the hero is off screen.
+  (function(){
+    var cv = document.getElementById('embers');
+    var hero = document.getElementById('top');
+    if(calm || !cv.getContext || !('IntersectionObserver' in window)) return;
+    var ctx = cv.getContext('2d'), W, H, embers = [], raf = 0, last = 0, wind = 0, px = null;
+    var sprite = document.createElement('canvas'); sprite.width = sprite.height = 32;
+    var sc = sprite.getContext('2d'), g = sc.createRadialGradient(16,16,0,16,16,16);
+    g.addColorStop(0,'rgba(255,240,200,1)'); g.addColorStop(.18,'rgba(255,170,70,.95)');
+    g.addColorStop(.45,'rgba(235,85,25,.35)'); g.addColorStop(1,'rgba(200,50,10,0)');
+    sc.fillStyle = g; sc.fillRect(0,0,32,32);
+
+    function spawn(e, anywhere){
+      e.x = Math.random() * W; e.life = 5 + Math.random() * 6; e.age = anywhere ? Math.random() * e.life : 0;
+      e.v = H / 11 * (.6 + Math.random() * .8); e.y = H + 10 - e.v * e.age;
+      e.r = 2.2 + Math.pow(Math.random(), 3) * 8; e.p = Math.random() * 6.3; e.s = 8 + Math.random() * 22; e.dx = 0;
+      return e;
+    }
+    function size(){
+      var dpr = Math.min(devicePixelRatio || 1, 2);
+      W = hero.clientWidth; H = hero.clientHeight;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+      ctx.globalCompositeOperation = 'lighter';
+      var n = Math.round(Math.min(80, 26 + W / 24));
+      while(embers.length < n) embers.push(spawn({}, true));
+      embers.length = n;
+    }
+    function frame(t){
+      raf = requestAnimationFrame(frame);
+      var dt = Math.min(.05, (t - last) / 1000); last = t;
+      wind *= Math.pow(.25, dt);
+      ctx.clearRect(0,0,W,H);
+      embers.forEach(function(e){
+        e.age += dt;
+        if(e.age > e.life || e.y < -20) spawn(e);
+        e.y -= e.v * dt; e.dx += wind * dt * (.5 + e.r / 6);
+        var k = e.age / e.life;
+        var a = Math.min(1, k * 8) * Math.pow(1 - k, .75) * (.72 + .28 * Math.sin(t / 90 + e.p * 7));
+        var x = e.x + e.dx + Math.sin(e.age * 1.3 + e.p) * e.s, r = e.r * (1.6 - k * .6);
+        ctx.globalAlpha = Math.max(0, a);
+        ctx.drawImage(sprite, x - r, e.y - r, r * 2, r * 2);
+      });
+    }
+    function run(on){
+      if(on && !raf){ last = performance.now(); raf = requestAnimationFrame(frame); }
+      if(!on && raf){ cancelAnimationFrame(raf); raf = 0; }
+    }
+    var visible = false;
+    size();
+    addEventListener('resize', size);
+    hero.addEventListener('pointermove', function(e){
+      if(px !== null) wind = Math.max(-160, Math.min(160, wind + (e.clientX - px) * 1.2));
+      px = e.clientX;
+    });
+    hero.addEventListener('pointerleave', function(){ px = null; });
+    new IntersectionObserver(function(en){ visible = en[0].isIntersecting; run(visible && !document.hidden); }).observe(hero);
+    document.addEventListener('visibilitychange', function(){ run(visible && !document.hidden); });
   })();
 </script>
 
